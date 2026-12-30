@@ -18,7 +18,7 @@ export NVM_DIR="$HOME/.nvm"
 # _nvm_load, so the stubs skip a missing loader and call the real binary via
 # `command` (nvm's once loaded, else ~/.local/bin) instead of recursing.
 _nvm_load() {
-    unfunction nvm node npm npx yarn 2>/dev/null
+    unfunction nvm node npm npx yarn pnpm 2>/dev/null
     [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
     [ -s "$NVM_DIR/bash_completion" ] && source "$NVM_DIR/bash_completion"
 }
@@ -27,6 +27,7 @@ node() { (( $+functions[_nvm_load] )) && _nvm_load; command node "$@" }
 npm()  { (( $+functions[_nvm_load] )) && _nvm_load; command npm "$@" }
 npx()  { (( $+functions[_nvm_load] )) && _nvm_load; command npx "$@" }
 yarn() { (( $+functions[_nvm_load] )) && _nvm_load; command yarn "$@" }
+pnpm() { (( $+functions[_nvm_load] )) && _nvm_load; command pnpm "$@" }
 export PATH=$HOME/.local/bin:$PATH
 
 # Lazy-load thefuck — avoids spawning Python on every shell start
