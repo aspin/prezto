@@ -12,23 +12,17 @@ fi
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-# NVM lazy stubs — replaces prezto nvm module (which loads eagerly despite NVM_LAZY_LOAD)
+# Loading nvm is slow, so put the newest installed Node on the path directly, where
+# scripts find it and its global packages (pnpm) too. nvm itself loads on first use.
 export NVM_DIR="$HOME/.nvm"
-# Agent shell snapshots (Claude Code, Codex) can capture the stubs without
-# _nvm_load, so the stubs skip a missing loader and call the real binary via
-# `command` (nvm's once loaded, else ~/.local/bin) instead of recursing.
-_nvm_load() {
-    unfunction nvm node npm npx yarn pnpm 2>/dev/null
+nvm() {
+    unfunction nvm
     [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
     [ -s "$NVM_DIR/bash_completion" ] && source "$NVM_DIR/bash_completion"
+    nvm "$@"
 }
-nvm()  { _nvm_load; nvm "$@" }
-node() { (( $+functions[_nvm_load] )) && _nvm_load; command node "$@" }
-npm()  { (( $+functions[_nvm_load] )) && _nvm_load; command npm "$@" }
-npx()  { (( $+functions[_nvm_load] )) && _nvm_load; command npx "$@" }
-yarn() { (( $+functions[_nvm_load] )) && _nvm_load; command yarn "$@" }
-pnpm() { (( $+functions[_nvm_load] )) && _nvm_load; command pnpm "$@" }
 export PATH=$HOME/.local/bin:$PATH
+path=($NVM_DIR/versions/node/v*/bin(N/nOn[1]) $path)
 
 # Lazy-load thefuck — avoids spawning Python on every shell start
 fuck() {
